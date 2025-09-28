@@ -1,3 +1,5 @@
+"use server";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -46,7 +48,6 @@ export async function setBudget(
   _prevState: BudgetFormState,
   formData: FormData,
 ): Promise<BudgetFormState> {
-  "use server";
 
   const session = await getServerAuthSession();
 
@@ -86,7 +87,6 @@ export async function setBudget(
 }
 
 export async function removeBudget(categoryId: string) {
-  "use server";
 
   const session = await getServerAuthSession();
 

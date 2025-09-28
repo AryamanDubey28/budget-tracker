@@ -1,3 +1,5 @@
+"use server";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -64,7 +66,6 @@ export async function createTransaction(
   _prevState: TransactionFormState,
   formData: FormData,
 ): Promise<TransactionFormState> {
-  "use server";
 
   const session = await getServerAuthSession();
 
@@ -109,7 +110,6 @@ export async function updateTransaction(
   transactionId: string,
   formData: FormData,
 ): Promise<TransactionFormState> {
-  "use server";
 
   const session = await getServerAuthSession();
 
@@ -160,7 +160,6 @@ export async function updateTransaction(
 }
 
 export async function deleteTransaction(transactionId: string) {
-  "use server";
 
   const session = await getServerAuthSession();
 

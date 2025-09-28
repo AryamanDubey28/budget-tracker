@@ -1,3 +1,5 @@
+"use server";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -24,7 +26,6 @@ export async function createCategory(
   _prevState: CategoryFormState,
   formData: FormData,
 ): Promise<CategoryFormState> {
-  "use server";
 
   const session = await getServerAuthSession();
 
@@ -54,7 +55,6 @@ export async function createCategory(
 }
 
 export async function renameCategory(categoryId: string, formData: FormData) {
-  "use server";
 
   const session = await getServerAuthSession();
 
@@ -88,7 +88,6 @@ export async function renameCategory(categoryId: string, formData: FormData) {
 }
 
 export async function deleteCategory(categoryId: string) {
-  "use server";
 
   const session = await getServerAuthSession();
 
